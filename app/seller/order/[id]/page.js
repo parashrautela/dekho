@@ -32,7 +32,7 @@ export default async function SellerOrder({ params, searchParams }) {
       <div className="intro">
         <h1>Order #{code(o)} <span>· {qty} {qty === 1 ? 'lamp' : 'lamps'}</span></h1>
         <div className="lede">
-          {address && <p className="note"><PikaIcon icon={TruckIcon} size={20} />Ship to {address.city}, {address.state}</p>}
+          {address && <p className="note"><PikaIcon icon={TruckIcon} size={20} />Ship to {[address.city, address.country].filter(Boolean).join(', ')}</p>}
           <p><span className={`tag ${SELLER_STATE[status].tag}`}><PikaIcon icon={GROUP_ICONS[SELLER_STATE[status].group]} size={16} />{SELLER_STATE[status].text}</span></p>
         </div>
       </div>

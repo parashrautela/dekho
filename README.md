@@ -4,7 +4,7 @@
 
 ## The problem
 
-A shop in the US wants handmade brass lamps from a small workshop in Moradabad, India. They have never met. The shop is scared to pay first, and the workshop is scared to make lamps without money. Large importers pay an inspector to check goods before paying the balance ([one firm lists $268 to $298 per inspector per day in India](https://www.v-trust.com/en/our-network/quality-control-inspection-services-in-india)). A shop buying $200 of lamps cannot.
+A shop abroad, say in the US, wants handmade brass lamps from a small workshop in Moradabad, India. They have never met. The shop is scared to pay first, and the workshop is scared to make lamps without money. Large importers pay an inspector to check goods before paying the balance ([one firm lists $268 to $298 per inspector per day in India](https://www.v-trust.com/en/our-network/quality-control-inspection-services-in-india)). A shop buying $200 of lamps cannot.
 
 ## How it works
 
@@ -15,13 +15,15 @@ For a $50 lamp:
 3. **40% when the courier picks up** the approved lamps. Box seal number and weight are recorded.
 4. **30% after delivery**, when the shop confirms the box, or after 72 hours.
 
-**Who pays Dekho:** the US shop, $1.50 for each lamp it reviews. Dekho takes no share of the lamp price.
+Ships to the US, UK, Canada, Australia and the UAE, priced in US dollars.
+
+**Who pays Dekho:** the shop, $1.50 for each lamp it reviews. Dekho takes no share of the lamp price.
 
 ## Stripe usage
 
 | Product | What it does here |
 |---|---|
-| Checkout | Takes the deposit, collects the US address, saves the card for later charges |
+| Checkout | Takes the deposit, collects the delivery address, saves the card for later charges |
 | Invoicing | Charges the 40% and 30% to the saved card. A declined card gets a "Pay now" link |
 | Refunds | Returns the deposit for each rejected lamp |
 | Billing meter | One meter event per order at review, one unit per lamp. A metered $1.50 price turns it into the fee invoice |

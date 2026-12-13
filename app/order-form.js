@@ -16,7 +16,7 @@ export default function OrderForm() {
     <form className="card form" action={startOrder}>
       <h2>Your order</h2>
       <p className="price">{usd(LAMP_PRICE)} each</p>
-      <p className="muted note"><PikaIcon icon={InformationCircleIcon} size={20} />Ships to the US. You pay import duty.</p>
+      <p className="muted note"><PikaIcon icon={InformationCircleIcon} size={20} />Ships to the US, UK, Canada, Australia and the UAE. You pay import duty.</p>
       <p className="muted">Plus a {usd(CHECK_FEE)} check fee for each lamp you review.</p>
       <div className="field">
         <span id="qty">Quantity</span>
