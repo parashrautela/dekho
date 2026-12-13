@@ -34,10 +34,10 @@ export default function OrderForm() {
       </div>
       <label className="check">
         <input type="checkbox" name="agree" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-        {' '}I agree my card is saved and charged 40% at pickup, 30% after delivery, and {usd(CHECK_FEE)} for each lamp I review.
+        {' '}I agree my card is saved and charged 40% at pickup, 30% after delivery, and {usd(CHECK_FEE)} for each lamp I review after the first.
       </label>
       <Submit busy="Opening payment…" disabled={!agree}><PikaIcon icon={LockCloseIcon} size={20} />Pay {usd(due.deposit)} deposit</Submit>
-      <p className="fine">Ships to the US, UK, Canada, Australia and the UAE. You pay import duty. Plus a {usd(CHECK_FEE)} check fee for each lamp you review.</p>
+      <p className="fine">Ships to the US, UK, Canada, Australia and the UAE. You pay import duty. Plus a {usd(CHECK_FEE)} check fee for each lamp you review; your first is free.</p>
     </form>
   );
 }

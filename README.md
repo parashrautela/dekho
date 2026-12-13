@@ -17,7 +17,9 @@ For a $50 lamp:
 
 Ships to the US, UK, Canada, Australia and the UAE, priced in US dollars.
 
-**Who pays Dekho:** the shop, $1.50 for each lamp it reviews. Dekho takes no share of the lamp price.
+If something is wrong after delivery, the shop reports it and the last 30% is paused. An accepted claim is taken off that payment with a credit note.
+
+**Who pays Dekho:** the shop, $1.50 for each lamp it reviews, with the first check on each order free. Dekho takes no share of the lamp price.
 
 ## Stripe usage
 
@@ -27,9 +29,16 @@ Ships to the US, UK, Canada, Australia and the UAE, priced in US dollars.
 | Invoicing | Charges the 40% and 30% to the saved card. A declined card gets a "Pay now" link |
 | Refunds | Returns the deposit for each rejected lamp |
 | Billing meter | One meter event per order at review, one unit per lamp. A metered $1.50 price turns it into the fee invoice |
+| Billing credits | The free first check |
+| Credit notes | Takes an accepted claim off the last invoice |
+| Customer portal | The shop updates its card; later charges use the new one |
+| Payment Links | The workshop sells a single $50 sample |
+| Radar | The workshop sees the risk rating of the buyer's card |
 | Webhooks | Signature-checked updates when a checkout or invoice is paid. Repeats are harmless |
 
 Charges and refunds use idempotency keys or a state check, so a double click does not move money twice. There is no database: each order is a Stripe Customer, with its state in metadata.
+
+**Two views:** a switch at the top moves between the shop's side (its orders, with the next step first) and the workshop's side (what needs action).
 
 ## What is simulated
 
@@ -41,8 +50,7 @@ Charges and refunds use idempotency keys or a state check, so a double click doe
 ## Known gaps
 
 - No logins. Anyone with the link can open the workshop page.
-- No "report a problem" step after delivery yet.
-- If a charge fails and the shop uses "Pay now", the next charge still tries the old card.
+- A claim has no photo upload, and in this demo the workshop decides it. In a real launch Dekho would.
 - Seals make a swap easier to catch. They do not make it impossible.
 
 ## Before a real launch

@@ -22,10 +22,10 @@ export function Refresher() {
   return null;
 }
 
-export function CopyLink() {
+export function CopyLink({ url }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    await navigator.clipboard.writeText(window.location.origin);
+    await navigator.clipboard.writeText(url || window.location.origin);
     setCopied(true);
   };
   return (

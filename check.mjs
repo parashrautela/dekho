@@ -1,6 +1,6 @@
 // Run: npm run check
 import assert from 'node:assert/strict';
-import { CHECK_FEE, amounts, canMove, seal, usd, validQty, validReview } from './lib/money.js';
+import { CHECK_FEE, amounts, canMove, creditFor, seal, usd, validQty, validReview } from './lib/money.js';
 
 // Demo order: 4 lamps, 3 approved, 1 rejected.
 const refund = amounts(1).deposit;
@@ -29,5 +29,13 @@ assert.ok(!canMove('awaiting_deposit', 'review'));
 assert.ok(!canMove('approved', 'delivered'));
 assert.ok(!canMove('approved', 'refunded'));
 assert.ok(!canMove('complete', 'delivered'));
+
+// A claim only pauses; accepted lamps come off the last payment, never below zero.
+assert.ok(canMove('delivered', 'claim') && canMove('claim', 'complete'));
+assert.ok(!canMove('claim', 'refunded') && !canMove('complete', 'claim'));
+assert.equal(creditFor(4, 1), 5000);
+assert.equal(amounts(4).delivery - creditFor(4, 1), 1000);
+assert.equal(amounts(3).delivery - creditFor(3, 1), 0);
+assert.equal(creditFor(4, 0), 0);
 
 console.log('All checks passed.');

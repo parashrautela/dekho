@@ -1,14 +1,14 @@
 import { notFound } from 'next/navigation';
 import { PikaIcon } from '@pikaicons/react';
-import { AlertCircleIcon, AlertTriangleIcon, ArrowLeftIcon, CameraIcon, CheckTickCircleIcon, ClockIcon, SendPlaneHorizontalIcon, TruckIcon } from '@pikaicons/core-free';
+import { AlertTriangleIcon, CameraIcon, CheckTickCircleIcon, ClockIcon, SendPlaneHorizontalIcon, TruckIcon } from '@pikaicons/core-free';
 import * as actions from '../../../actions.js';
-import { seal } from '../../../../lib/money.js';
-import { code, invoicesOf, openOrder, qtyOf, reviewOf } from '../../../../lib/orders.js';
+import { CLAIM_REASONS, seal, usd } from '../../../../lib/money.js';
+import { cardRisk } from '../../../../lib/extras.js';
+import { claimOf, code, invoicesOf, openOrder, qtyOf, reviewOf, stagesOf } from '../../../../lib/orders.js';
+import { myOrders } from '../../../../lib/mine.js';
 import { SELLER_STATE } from '../../../../lib/seller.js';
 import { PhotoPick, Submit } from '../../../ui.js';
-import { Head, LampStrip, TopBar } from '../../../bits.js';
-
-const GROUP_ICONS = { 'Needs you': AlertCircleIcon, Waiting: ClockIcon, Done: CheckTickCircleIcon };
+import { Head, LampStrip, RoleSwitch, Stages, TopBar } from '../../../bits.js';
 
 export default async function SellerOrder({ params, searchParams }) {
   const { id } = await params;
@@ -22,19 +22,22 @@ export default async function SellerOrder({ params, searchParams }) {
   const unpaid = Object.values(invoices).some((i) => i?.status === 'open');
   const address = o.shipping?.address;
   const review = reviewOf(o);
+  const risk = await cardRisk(o);
+  const claim = claimOf(o);
+  const { paid, total, stages, refunded } = stagesOf(o, invoices);
+  // The switch to the buyer's side is offered only to the browser that placed the order.
+  const mine = (await myOrders()).some(([orderId, token]) => orderId === o.id && token === o.metadata.token);
   const ids = <><input type="hidden" name="id" value={o.id} /><input type="hidden" name="t" value={t} /></>;
 
   return (
-    <main className="page">
-      <TopBar context="Workshop">
-        <a className="cta" href="/seller"><PikaIcon icon={ArrowLeftIcon} size={20} />All orders</a>
+    <main className="page app">
+      <TopBar context={<a href="/seller">All orders</a>}>
+        <RoleSwitch role="Workshop" buyer={mine ? `/order/${o.id}?t=${o.metadata.token}` : null} />
       </TopBar>
       <div className="intro">
-        <h1>Order #{code(o)} <span>· {qty} {qty === 1 ? 'lamp' : 'lamps'}</span></h1>
-        <div className="lede">
-          {address && <p className="note"><PikaIcon icon={TruckIcon} size={20} />Ship to {[address.city, address.country].filter(Boolean).join(', ')}</p>}
-          <p><span className={`tag ${SELLER_STATE[status].tag}`}><PikaIcon icon={GROUP_ICONS[SELLER_STATE[status].group]} size={16} />{SELLER_STATE[status].text}</span></p>
-        </div>
+        <p className="cat">Order #{code(o)} · {qty} {qty === 1 ? 'lamp' : 'lamps'}{address && ` · ships to ${[address.city, address.country].filter(Boolean).join(', ')}`}</p>
+        <h1>{SELLER_STATE[status].title}</h1>
+        {risk && <p className="note muted"><PikaIcon icon={CheckTickCircleIcon} size={20} />Stripe Radar rated the buyer&apos;s card: {risk} risk</p>}
       </div>
       <div className="band">
         {unpaid && (
@@ -42,6 +45,18 @@ export default async function SellerOrder({ params, searchParams }) {
             <PikaIcon icon={AlertTriangleIcon} size={24} />
             <p>A payment failed. The buyer has a Pay now link.</p>
           </div>
+        )}
+
+        {status === 'claim' && (
+          <section className="card panel">
+            <Head icon={AlertTriangleIcon}>Buyer reported a problem</Head>
+            {claim.map(({ lamp, reason }) => <p key={lamp}>Lamp {lamp + 1}, seal {seal(lamp)}: {CLAIM_REASONS[reason]}</p>)}
+            <p className="muted">The last payment is paused. In a real launch Dekho decides this from the box photos, not the workshop.</p>
+            <div className="row">
+              <form action={actions.acceptClaim}>{ids}<Submit>Accept claim (lamp returned)</Submit></form>
+              <form action={actions.rejectClaim}>{ids}<Submit className="btn wide">Reject claim</Submit></form>
+            </div>
+          </section>
         )}
 
         {status === 'making' && (
@@ -82,6 +97,15 @@ export default async function SellerOrder({ params, searchParams }) {
             <p>In a real launch the courier reports this, not the workshop.</p>
             <form action={actions.courierDelivered}>{ids}<Submit>Demo: courier delivered</Submit></form>
           </aside>
+        )}
+
+        {status !== 'awaiting_deposit' && status !== 'refunded' && (
+          <section className="card money">
+            <p className="cat">Paid by the buyer</p>
+            <p className="amount">{usd(paid)} <span>of {usd(total)}</span></p>
+            <Stages stages={stages} />
+            {refunded > 0 && <p className="fine">{usd(refunded)} was refunded for rejected lamps.</p>}
+          </section>
         )}
 
         {o.metadata.photos && (
