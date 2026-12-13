@@ -1,0 +1,16 @@
+.env
+node_modules
+.next
+.vercel
+.env*
+
+# local tooling and planning notes, not part of the app
+.claude
+.agents
+skills-lock.json
+SPEC.md
+V1.md
+DESIGN.md
+ICONS.md
+QA.md
+FLEXPRICE-RESEARCH.md

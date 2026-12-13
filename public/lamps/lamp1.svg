@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Brass table lamp with seal tag DK-LAMP-1">
+<defs>
+<linearGradient id="b" x1="0" x2="1">
+<stop offset="0" stop-color="#6d5124"/><stop offset=".18" stop-color="#a8843f"/><stop offset=".36" stop-color="#f1dca4"/><stop offset=".55" stop-color="#c29d52"/><stop offset=".82" stop-color="#8a692e"/><stop offset="1" stop-color="#b39250"/>
+</linearGradient>
+<linearGradient id="s" x1="0" x2="1">
+<stop offset="0" stop-color="#d5d6de"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd0d9"/>
+</linearGradient>
+<radialGradient id="o" cx=".38" cy=".34" r=".75">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#eeeef2"/><stop offset="1" stop-color="#c9cad4"/>
+</radialGradient>
+<radialGradient id="f">
+<stop offset="0" stop-color="#33333d" stop-opacity=".22"/><stop offset="1" stop-color="#33333d" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<ellipse cx="200" cy="349" rx="130" ry="15" fill="url(#f)"/>
+<path d="M104 172 C106 98 147 62 200 62 C253 62 294 98 296 172 Z" fill="url(#b)"/>
+<rect x="104" y="170" width="192" height="7" rx="3.5" fill="url(#b)"/>
+<path d="M164 177 H236 C232 188 218 193 200 193 C182 193 168 188 164 177 Z" fill="#fff" stroke="#c9cad4"/>
+<circle cx="200" cy="58" r="7" fill="url(#b)"/>
+<rect x="194" y="192" width="12" height="138" fill="url(#b)"/>
+<path d="M132 340 C134 328 160 323 200 323 C240 323 266 328 268 340 Z" fill="url(#b)"/>
+<rect x="132" y="339" width="136" height="8" rx="4" fill="url(#b)"/>
+<path d="M205 262 C236 258 256 274 262 298" fill="none" stroke="#3c3c46" stroke-width="1.2"/>
+<g transform="rotate(7 306 314)">
+<rect x="254" y="298" width="112" height="31" rx="6" fill="#fff" stroke="#3c3c46" stroke-width="1.2"/>
+<circle cx="264" cy="313.5" r="3" fill="none" stroke="#3c3c46" stroke-width="1.2"/>
+<text x="316" y="318" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#3c3c46">DK-LAMP-1</text>
+</g>
+</svg>

@@ -1,0 +1,7 @@
+.env*
+.claude
+.agents
+.next
+node_modules
+*.md
+skills-lock.json

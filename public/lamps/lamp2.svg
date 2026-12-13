@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Brass table lamp with seal tag DK-LAMP-2">
+<defs>
+<linearGradient id="b" x1="0" x2="1">
+<stop offset="0" stop-color="#6d5124"/><stop offset=".18" stop-color="#a8843f"/><stop offset=".36" stop-color="#f1dca4"/><stop offset=".55" stop-color="#c29d52"/><stop offset=".82" stop-color="#8a692e"/><stop offset="1" stop-color="#b39250"/>
+</linearGradient>
+<linearGradient id="s" x1="0" x2="1">
+<stop offset="0" stop-color="#d5d6de"/><stop offset=".4" stop-color="#ffffff"/><stop offset="1" stop-color="#cfd0d9"/>
+</linearGradient>
+<radialGradient id="o" cx=".38" cy=".34" r=".75">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#eeeef2"/><stop offset="1" stop-color="#c9cad4"/>
+</radialGradient>
+<radialGradient id="f">
+<stop offset="0" stop-color="#33333d" stop-opacity=".22"/><stop offset="1" stop-color="#33333d" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<ellipse cx="200" cy="349" rx="130" ry="15" fill="url(#f)"/>
+<rect x="196" y="54" width="8" height="16" rx="4" fill="url(#b)"/>
+<path d="M155 70 H245 L291 178 H109 Z" fill="url(#s)" stroke="#bfc0cb" stroke-width="1"/>
+<rect x="154" y="68" width="92" height="5" rx="2" fill="url(#b)"/>
+<rect x="108" y="175" width="184" height="6" rx="3" fill="url(#b)"/>
+<rect x="194" y="181" width="12" height="26" fill="url(#b)"/>
+<rect x="183" y="205" width="34" height="9" rx="4" fill="url(#b)"/>
+<path d="M188 213 H212 C213 238 250 248 250 282 C250 312 232 324 222 326 H178 C168 324 150 312 150 282 C150 248 187 238 188 213 Z" fill="url(#b)"/>
+<rect x="166" y="325" width="68" height="9" rx="3" fill="url(#b)"/>
+<rect x="140" y="334" width="120" height="14" rx="5" fill="url(#b)"/>
+<path d="M205 262 C236 258 256 274 262 298" fill="none" stroke="#3c3c46" stroke-width="1.2"/>
+<g transform="rotate(7 306 314)">
+<rect x="254" y="298" width="112" height="31" rx="6" fill="#fff" stroke="#3c3c46" stroke-width="1.2"/>
+<circle cx="264" cy="313.5" r="3" fill="none" stroke="#3c3c46" stroke-width="1.2"/>
+<text x="316" y="318" font-family="ui-monospace, Menlo, monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#3c3c46">DK-LAMP-2</text>
+</g>
+</svg>
