@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { PikaIcon } from '@pikaicons/react';
-import { CreditCardIcon, InformationCircleIcon, LockCloseIcon, MinusIcon, Package01Icon, PlusIcon, TruckIcon } from '@pikaicons/core-free';
+import { CreditCardIcon, LockCloseIcon, MinusIcon, Package01Icon, PlusIcon, TruckIcon } from '@pikaicons/core-free';
 import { startOrder } from './actions.js';
 import { CHECK_FEE, LAMP_PRICE, MAX_QTY, amounts, usd } from '../lib/money.js';
 import { Submit } from './ui.js';
@@ -13,14 +13,10 @@ export default function OrderForm() {
   const [agree, setAgree] = useState(false);
   const due = amounts(qty);
   return (
-    <form className="card form" action={startOrder}>
-      <h2>Your order</h2>
-      <p className="price">{usd(LAMP_PRICE)} each</p>
-      <p className="muted note"><PikaIcon icon={InformationCircleIcon} size={20} />Ships to the US, UK, Canada, Australia and the UAE. You pay import duty.</p>
-      <p className="muted">Plus a {usd(CHECK_FEE)} check fee for each lamp you review.</p>
-      <div className="field">
-        <span id="qty">Quantity</span>
-        <div className="stepper" role="group" aria-labelledby="qty">
+    <form className="form" action={startOrder}>
+      <div className="buy">
+        <p className="price">{usd(LAMP_PRICE)} <small>per lamp</small></p>
+        <div className="stepper" role="group" aria-label="Quantity">
           <button type="button" className="btn" aria-label="One fewer" disabled={qty <= 1} onClick={() => setQty(qty - 1)}><PikaIcon icon={MinusIcon} size={20} /></button>
           <output>{qty}</output>
           <button type="button" className="btn" aria-label="One more" disabled={qty >= MAX_QTY} onClick={() => setQty(qty + 1)}><PikaIcon icon={PlusIcon} size={20} /></button>
@@ -41,6 +37,7 @@ export default function OrderForm() {
         {' '}I agree my card is saved and charged 40% at pickup, 30% after delivery, and {usd(CHECK_FEE)} for each lamp I review.
       </label>
       <Submit busy="Opening payment…" disabled={!agree}><PikaIcon icon={LockCloseIcon} size={20} />Pay {usd(due.deposit)} deposit</Submit>
+      <p className="fine">Ships to the US, UK, Canada, Australia and the UAE. You pay import duty. Plus a {usd(CHECK_FEE)} check fee for each lamp you review.</p>
     </form>
   );
 }

@@ -1,40 +1,50 @@
 import { PikaIcon } from '@pikaicons/react';
-import { ArrowRightIcon, ShieldCheckIcon } from '@pikaicons/core-free';
-import { MAX_QTY, seal } from '../lib/money.js';
+import { ArrowRightIcon, CheckTickCircleIcon } from '@pikaicons/core-free';
 import OrderForm from './order-form.js';
 import { TopBar, lampSrc } from './bits.js';
+
+const COVER = [
+  ['Approve the real thing', 'You see a photo of each actual lamp before the 40% is charged.'],
+  ['Rejected lamps are refunded', 'That lamp’s deposit goes back to your card.'],
+  ['40% only at pickup', 'Charged when the courier collects the lamps you approved.'],
+  ['30% after delivery', 'Charged after the box reaches you.'],
+];
 
 export default function Home() {
   return (
     <main className="page">
-      <TopBar context="Shop">
+      <TopBar>
         <a className="cta" href="/seller">View as workshop<PikaIcon icon={ArrowRightIcon} size={20} /></a>
       </TopBar>
-      <div className="intro home">
-        <h1>Pay 30% now.</h1>
-        <p className="lede">See your real pieces before you pay in full.</p>
-      </div>
-      <div className="band">
-        <div className="shop">
-          <article className="card showcase">
-            <span className="cat">Table lamp</span>
-            <h2>Hand-finished brass table lamp</h2>
-            <p className="muted">Noor Brass Works, Moradabad</p>
-            <img className="photo" src={lampSrc(1)} alt="Hand-finished brass table lamp" />
-          </article>
+      <section className="marquee">
+        <div className="tiles" aria-hidden="true">
+          {[4, 1, 2, 3].map((n) => <img key={n} src={lampSrc(n)} alt="" />)}
+        </div>
+        <div className="over">
+          <p>Brass table lamps from Moradabad. Approve a photo of yours before you pay in full.</p>
+          <h1>See it first.</h1>
+          <a className="btn" href="#order">Order<PikaIcon icon={ArrowRightIcon} size={18} /></a>
+        </div>
+      </section>
+      <section className="hero" id="order">
+        <figure className="hero-shot">
+          <img src={lampSrc(1)} alt="Hand-finished brass table lamp" />
+        </figure>
+        <div className="hero-copy">
+          <p className="cat">Noor Brass Works · Moradabad</p>
+          <h2>Hand-finished brass table lamp</h2>
+          <p className="lede">You approve a photo of every piece. Reject one and its deposit comes back.</p>
           <OrderForm />
         </div>
-        <h2 className="caption"><PikaIcon icon={ShieldCheckIcon} size={20} />Every lamp gets its own numbered seal</h2>
-        <ul className="strip">
-          {Array.from({ length: MAX_QTY }, (_, i) => (
-            <li className="card" key={i}>
-              <span className="cat">{seal(i)}</span>
-              <h3>Lamp {i + 1}</h3>
-              <img className="photo" src={lampSrc(i + 1)} alt="" />
-            </li>
+      </section>
+      <section className="cover">
+        <h2>Most of your money moves only after you’ve seen your lamp.</h2>
+        <ul>
+          {COVER.map(([title, text]) => (
+            <li key={title}><PikaIcon icon={CheckTickCircleIcon} size={22} /><strong>{title}</strong><span>{text}</span></li>
           ))}
         </ul>
-      </div>
+      </section>
     </main>
   );
 }

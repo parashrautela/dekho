@@ -21,6 +21,16 @@ const NEXT = {
   complete: 'Paid in full',
   refunded: 'Order closed',
 };
+const HEADLINE = {
+  awaiting_deposit: 'One step to start your lamps.',
+  making: 'Your lamps are on the bench.',
+  review: 'Your lamps are ready to check.',
+  approved: 'Approved. Waiting for the courier.',
+  in_transit: 'Your lamps are on the way.',
+  delivered: 'Your box has arrived.',
+  complete: 'Paid in full. Enjoy the light.',
+  refunded: 'Order closed and refunded.',
+};
 const EVENTS = {
   paid: 'Deposit paid',
   photos: 'Photos sent',
@@ -76,7 +86,8 @@ export default async function OrderPage({ params, searchParams }) {
     <main className="page">
       <TopBar context={`Order #${code(o)}`} />
       <div className="intro">
-        <h1>Order #{code(o)} <span>· {qty} {qty === 1 ? 'lamp' : 'lamps'}</span></h1>
+        <p className="cat">Order #{code(o)} · {qty} {qty === 1 ? 'lamp' : 'lamps'}</p>
+        <h1>{HEADLINE[status]}</h1>
         <p className="lede">Noor Brass Works. Each lamp has a numbered tamper seal, so what you approve is what arrives.</p>
         {status !== 'refunded' && (
           <ol className="status" aria-label="Order status">

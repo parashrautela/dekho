@@ -6,14 +6,13 @@ import { REASONS, seal } from '../lib/money.js';
 // next.config.mjs lists which real photos exist; the drawing is the fallback.
 export const lampSrc = (n) => `/lamps/lamp${n}.${process.env.LAMP_JPGS?.includes(n) ? 'jpg' : 'svg'}`;
 
-// Segmented bar of blocks. `children` is the page's one link, shown as the dark block.
+// Film-studio header: context left, wordmark centred, the page's one link right.
 export function TopBar({ context, children }) {
   return (
     <header className="top">
-      <a className="brand" href="/" aria-label="Dekho home">Dekho<small aria-hidden="true">Made in Moradabad</small></a>
-      {context && <span className="seg slate">{context}</span>}
-      <span className="seg fill">30% order · 40% pickup · 30% delivery</span>
-      {children}
+      <span className="seg">{context || 'Made in Moradabad'}</span>
+      <a className="brand" href="/" aria-label="Dekho home">Dekho</a>
+      <span className="end">{children}</span>
     </header>
   );
 }
